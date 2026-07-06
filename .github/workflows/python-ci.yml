@@ -1,0 +1,27 @@
+name: Python CI Validation
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validation-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install pandas
+
+      - name: Run validation script
+        run: |
+          python validation.py
